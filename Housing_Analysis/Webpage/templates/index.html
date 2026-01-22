@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Housing App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="homepage">
+        <div class="form">
+            <form action="{{ url_for('get_data')}}" method="post">
+
+                <div class="formrow">
+                    <h1>Housing Price Calculator</h1>
+                </div>
+
+                <div class="formrow">
+                    <p>Please fill out all fields</p>
+                </div>
+
+                <div class="formrow">
+                    <div class="formitem">
+                        <label for="bedrooms">Bedrooms</label>
+                        <input name="userBedrooms" type="number" min="0" id="bedrooms">
+                    </div>
+                    <div class="formitem">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input name="userBathrooms" type="number" step="0.5" min="0" id="bathrooms">
+                    </div>
+                </div>
+
+                <div class="formrow">
+                    <div class="formitem">
+                        <label for="sqftliving">House Sqft</label>
+                        <input name="userSqftliving" type="number" min="0" id="sqftliving">
+                    </div>
+                    <div class="formitem">
+                        <label for="sqftlot">Lot Sqft</label>
+                        <input name="userSqftlot" type="number" min="0" id="sqftlot">
+                    </div>
+                </div>
+
+                <div class="formrow">
+                    <div class="formitem">
+                        <label for="floors">Floors</label>
+                        <input name="userFloors" type="number" min="0" id="floors">
+                    </div>
+                    <div class="formitem">
+                        <label for="zipcode">Zipcode</label>
+                        <input name="userZipcode" type="text" id="zipcode">
+                    </div>
+                </div>
+
+                <div class="formrow">
+                    <div class="formitem">
+                        <label for="condition">Condition</label>
+                        <select name="condition" id="condition">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="formitem">
+                        <label for="water">Waterfront</label>
+                        <input type="checkbox" class="check" name="iswaterfront" id="water" value="water">
+                    </div>
+                    <div class="formitem">
+                        <label for="basement">Basement</label>
+                        <input type="checkbox" class="check" name="hasbasement" id="basement" value="basement">
+                    </div>
+                    
+                </div>
+
+                <button type="submit">Submit</button>
+                <div id="content">{% block content %}{% endblock %}</div>
+            </form>
+        </div>
+    </div>
+
+    
+
+</body>
+
+</html>
