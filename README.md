@@ -1,0 +1,1 @@
+This repo will be the home of any small projects meant to highlight a specific skill set or practice general data science and analysis.
