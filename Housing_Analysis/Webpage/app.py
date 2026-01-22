@@ -21,7 +21,6 @@ def home():
 @app.route('/getdata',methods=['POST'])
 def get_data():
     if request.method == 'POST':
-        # Get the form data as Python ImmutableDict datatype 
         data = request.form
 
         bedrooms = int(data['userBedrooms']),
